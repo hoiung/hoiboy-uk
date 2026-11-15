@@ -3,6 +3,10 @@
 exclude: '^themes/'
 default_language_version:
   python: python3
+  # Hooks written in Node (markdownlint) run on the Node already installed. Left unset,
+  # pre-commit downloads the newest Node release, and that install fails whenever the
+  # newest release is a pre-release (first seen 2026-10-29), which blocks every commit.
+  node: system
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
