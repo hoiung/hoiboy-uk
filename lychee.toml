@@ -144,6 +144,13 @@ exclude = [
   "^https?://dl\\.acm\\.org(/.*)?$",
   "^https?://(www\\.)?tandfonline\\.com(/.*)?$",
   "^https?://(www\\.)?medium\\.com(/.*)?$",
+  # Backlinko's blogging-stats page moved: it 301s to searchengineland.com/guide/blogging-stats,
+  # which serves a Cloudflare bot challenge ("Just a moment...", 403) to lychee AND to a browser
+  # user-agent from curl, so it is anti-bot, same class as the publishers above. Cited in
+  # 14_BLOG_CRAFT.md Sources. CI red on every push since 2026-11-15 on this one URL, so nothing
+  # deployed. Exact URL only: backlinko.com/google-ctr-stats stays checked.
+  # added: 2026-11-22; expires: 2027-02-20 (90 days)
+  "^https?://(www\\.)?backlinko\\.com/blogging-stats/?$",
   # Root-relative paths (href="/js/...", href="/legal/...", href="/private/...")
   # are Hugo internal paths that get rewritten at render time. Lychee scans
   # raw markdown and has no Hugo context, so it cannot resolve them without
