@@ -1,0 +1,38 @@
+{
+  "base_url": "http://127.0.0.1:1313",
+  "pages": {
+    "home": "/",
+    "blogs": "/blogs/",
+    "hire-hoi": "/hire-hoi/"
+  },
+  "page_files": [
+    "content/*index.md",
+    "content/*.jpg",
+    "content/*.png",
+    "content/*.webp",
+    "content/*.svg",
+    "layouts/*.html",
+    "assets/*",
+    "config/*.toml",
+    "data/*.yaml",
+    "static/*.html",
+    "static/*.js",
+    "static/*.css",
+    "static/img/*",
+    "docs/email-templates/*.html",
+    "scripts/newsletter_render.py",
+    "scripts/send_newsletter.py"
+  ],
+  "ignore_files": [
+    "static/js/*.test.js"
+  ],
+  "fixed_size_files": [
+    "content/*share-card.png",
+    "content/default-card.png",
+    "content/community/agit-featured/*/hero.jpg",
+    "content/*.pdf",
+    "static/*.pdf",
+    "scripts/social-cards/*.py",
+    "scripts/social-cards/*.tsv"
+  ]
+}
