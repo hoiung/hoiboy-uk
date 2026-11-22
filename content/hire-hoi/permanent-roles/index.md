@@ -49,4 +49,4 @@ One thing that is not on my CV. In 2024 I was diagnosed with ADHD, which finally
 
 ## My CV
 
-Download my [sales CV as a PDF](/hire-hoi/permanent-roles/Senh_Hoi_Ung_CV_Sales_20261014.pdf) for the full detail: what I bought, what I sold, my experience and my skills.
+Download my [sales CV as a PDF](/hire-hoi/permanent-roles/Senh_Hoi_Ung_CV_Sales_20261122.pdf) for the full detail: what I bought, what I sold, my experience and my skills.
