@@ -20,7 +20,7 @@
   weight = 10
 
 [[consulting]]
-  name = "ICT Consultancy"
+  name = 'ICT Consultancy <span class="mark-blue">★</span>'
   url = "/hire-hoi/ict-consultancy/"
   weight = 20
 
@@ -30,7 +30,7 @@
   weight = 30
 
 [[consulting]]
-  name = "SmallBizTransform"
+  name = 'SmallBizTransform <span class="mark-orange">★</span>'
   url = "/hire-hoi/smallbiztransform/"
   weight = 40
 
