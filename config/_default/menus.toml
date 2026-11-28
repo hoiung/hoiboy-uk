@@ -29,6 +29,11 @@
   url = "/hire-hoi/permanent-roles/"
   weight = 30
 
+[[consulting]]
+  name = "SmallBizTransform"
+  url = "/hire-hoi/smallbiztransform/"
+  weight = 40
+
 [[categories]]
   name = "Tech & AI"
   url = "/blogs/tech-ai/"
