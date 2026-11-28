@@ -787,6 +787,28 @@ on `password|passwd|secret|token|api_?key|auth_?key|credential|seller_id|account
 a shorter `BREVO_CAMPAIGN_KEY` would match none of them and create a scanner blind spot
 in a public repo.
 
+### The sender and the review inbox
+
+Since #67 (2026-11-28) every bulk email, the blog newsletter and AGIT updates alike, goes
+from `Hoi <newsletter@hoiboy.uk>`, Brevo sender 3, with reply-to the same address. The
+Fastmail catch-all delivers replies to the hello@hoiboy.uk inbox. hello@ (sender 2) stays
+for one-to-one mail and the AGIT sign-up welcome.
+
+The review copy goes to the operator's own test inbox. That address is private and this
+repo is public, so `--prepare` reads it from `NEWSLETTER_REVIEW_ADDRESS` and accepts it
+only when its SHA-256 matches `REVIEW_ADDRESS_SHA256` in the script; unset or different
+stops the run before any Brevo call. On the operator's machine the value lives in
+`~/.config/hoiboy-uk/newsletter.env` (mode 600). Export it for the command, beside the key:
+
+```bash
+set -a; . ~/.config/hoiboy-uk/newsletter.env; set +a
+export BREVO_CAMPAIGN_API_KEY="$(bw_get brevo-hoiboy-uk-campaign-api)"  # secret-allow (BW retrieval)
+python3 scripts/send_newsletter.py --slug <slug> --prepare
+```
+
+A new review inbox is a reviewed change: its digest replaces `REVIEW_ADDRESS_SHA256`, and
+the pinned-literals test in `tests/test_send_newsletter.py` moves with it.
+
 ### The sequence
 
 1. `--prepare` renders the post, creates the campaign as a **draft**, sends a review
