@@ -5,6 +5,8 @@ build:
   list: never
 ---
 
+<img class="sbt-logo" src="/img/hire-hoi/smallbiztransform/sbt-logo.png" alt="SmallBizTransform logo" width="64" height="64">
+
 <!-- iamhoi -->
 <!-- smallbiztransform#12: the operator's approved copy, the build-first promise worded by job size per his note. -->
 
@@ -24,5 +26,11 @@ You see it before you commit:
 Websites and platforms we've built and keep running: DanceSimple, Exotics Direct and CU Architects.
 
 <!-- iamhoiend -->
+
+<div class="sbt-work">
+<a href="https://dancesimple.org/" target="_blank" rel="noopener"><img src="/img/hire-hoi/smallbiztransform/work-dancesimple.webp" alt="The DanceSimple home page" width="760" height="570" loading="lazy">DanceSimple</a>
+<a href="https://exoticsdirect.supply/" target="_blank" rel="noopener"><img src="/img/hire-hoi/smallbiztransform/work-exotics-direct.webp" alt="The Exotics Direct home page" width="760" height="570" loading="lazy">Exotics Direct</a>
+<a href="https://cuarchitects.co.uk/" target="_blank" rel="noopener"><img src="/img/hire-hoi/smallbiztransform/work-cu-architects.webp" alt="The CU Architects home page" width="760" height="570" loading="lazy">CU Architects</a>
+</div>
 
 <a class="btn" href="https://smallbiztransform.com/" target="_blank" rel="noopener">Visit SmallBizTransform</a>
