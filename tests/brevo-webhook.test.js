@@ -641,7 +641,7 @@ test('alert reports a failed welcome and how to resend', async () => {
 test('a newsletter-only alert is unchanged', async () => {
   // Golden: the subject and body today's handler sends for a [4] event, byte for byte.
   const golden = {
-    sender: { name: 'hoiboy.uk', email: 'hello@hoiboy.uk' },
+    sender: { name: 'Hoi Boy', email: 'hello@hoiboy.uk' },
     to: [{ email: 'hoiboyuk@gmail.com' }],
     subject: 'New newsletter subscriber: reader@example.com',
     htmlContent:
