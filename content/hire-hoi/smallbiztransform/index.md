@@ -19,8 +19,8 @@ SmallBizTransform is my web business for small businesses. If you want a website
 
 You see it before you commit:
 
-- **A simple website:** I build it first, so you see what you're getting before you pay a penny. If you don't like it, you don't pay.
-- **A platform, automation or other app build:** I build a first working version (an MVP) before you commit, as long as it takes less than a week. If you want to go further, you pay a deposit, then a monthly fee while the build carries on. We assess each project together and agree terms that suit you.
+- **A simple website or smaller project:** I build it first, so you see what you're getting before you pay a penny. If you don't like it, you don't pay.
+- **A medium to large project, such as a platform, automation or other app build:** I build a first working version (an MVP) before you commit, as long as it takes less than a week. If you want to go further, you pay a deposit, then a monthly fee while the build carries on. We assess each project together and agree terms that suit you.
 
 <!-- iamhoiend -->
 
