@@ -255,7 +255,7 @@ function buildAlert(email, listIds, agit, env) {
 // returns nothing, because the 200 to Brevo was decided before this ran.
 async function sendAlert(alert, email, listIds, env, log) {
   const body = {
-    sender: { name: "hoiboy.uk", email: "hello@hoiboy.uk" },
+    sender: { name: "Hoi Boy", email: "hello@hoiboy.uk" },
     to: [{ email: ALERT_TO }],
     subject: alert.subject,
     htmlContent: alert.htmlContent,
