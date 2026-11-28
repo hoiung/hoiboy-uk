@@ -264,6 +264,13 @@ strong, b { font-weight: 550; }
 
 .post-hero { width: 100%; max-height: 24rem; object-fit: cover; border-radius: 4px; margin: 0 0 1.5rem; }
 .post-hero[src$=".svg"] { max-height: none; object-fit: contain; height: auto; background: var(--bg-card); padding: 1rem; }
+/* /hire-hoi/smallbiztransform/: the SmallBizTransform logo beside the intro and the sites we built
+   (smallbiztransform#12). Scoped under .main so they win over `.main img` (0-1-1) above. */
+.main img.sbt-logo { float: left; width: 64px; height: 64px; margin: 0.3rem 1rem 0.5rem 0; border-radius: 0; }
+.sbt-work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 0 0 1.5rem; }
+.main .sbt-work a { display: block; text-decoration: none; font-size: 0.9rem; }
+.main .sbt-work img { display: block; width: 100%; height: auto; margin: 0 0 0.4rem; border: 1px solid var(--rule); }
+@media (max-width: 600px) { .sbt-work { grid-template-columns: 1fr; } }
 
 /* zoom-image shortcode: single inline clickable image, content-column width.
    Click opens glightbox (loaded via _partials/glightbox.html). */
