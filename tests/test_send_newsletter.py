@@ -14,6 +14,7 @@ format is wrong.
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import io
 import json
@@ -31,6 +32,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import send_newsletter as sn  # noqa: E402
+
+# The real review inbox is never in this public repo (#67), so the suite reviews into a
+# made-up one and pins it the same way the script pins the real one. The real digest is
+# captured here, at import, before the autouse fixture swaps it.
+TEST_REVIEW = "review.inbox@example.test"
+TEST_REVIEW_SHA256 = hashlib.sha256(TEST_REVIEW.encode("utf-8")).hexdigest()
+REAL_REVIEW_SHA256 = sn.REVIEW_ADDRESS_SHA256
 
 # A page shaped the way this site actually renders one. The masthead h1 before the
 # <article> is not decoration in this fixture: it is the exact structure
@@ -86,6 +94,8 @@ def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setattr(sn, "RENDERED_ROOT", rendered)
     monkeypatch.setattr(sn, "STATE_FILE", tmp_path / ".newsletter-state.json")
     monkeypatch.setenv(sn.API_KEY_ENV, "test-key-not-a-real-credential")
+    monkeypatch.setenv(sn.REVIEW_ADDRESS_ENV, TEST_REVIEW)
+    monkeypatch.setattr(sn, "REVIEW_ADDRESS_SHA256", TEST_REVIEW_SHA256)
     sn._COUNTERS.clear()
     # The fake provider's persistence, fresh per test.
     BACKEND["path"] = tmp_path / "fake-brevo.json"
@@ -217,7 +227,7 @@ def test_send_test_always_passes_an_explicit_email_to(isolated: Path) -> None:
     test_calls = [c for c in transport.call_args_list if c.args[1].endswith("/sendTest")]
     assert len(test_calls) == 1
     call_args = test_calls[0]
-    assert call_args.kwargs["json"]["emailTo"] == [sn.REVIEW_ADDRESS]
+    assert call_args.kwargs["json"]["emailTo"] == [TEST_REVIEW]
     assert call_args.kwargs["json"]["emailTo"], "an empty list is the same hazard"
 
 
@@ -820,7 +830,7 @@ def test_no_recipient_in_logs(isolated: Path, capsys: pytest.CaptureFixture) -> 
     captured = capsys.readouterr()
     stream = captured.out + captured.err
     assert leaky not in stream
-    assert sn.REVIEW_ADDRESS not in stream
+    assert TEST_REVIEW not in stream
     assert "[email-redacted]" in stream, "the address was dropped, not redacted"
     assert "400" in stream, "the status must still be diagnosable"
 
@@ -897,13 +907,39 @@ def test_the_campaign_identity_constants_are_pinned_to_their_literals() -> None:
     gone out. LIST_ID is the same argument pointed at the audience.
 
     Literals here, deliberately. That is the entire point.
+
+    Since #67 the review inbox is pinned by its SHA-256 (the address is private and this
+    repo is public), so a retargeted review address still turns this test red. The
+    digest is the one captured at import, before the autouse fixture swaps it.
     """
-    assert sn.REVIEW_ADDRESS == "hoiboyuk@gmail.com"
+    assert REAL_REVIEW_SHA256 == "b19239713c698e3cfba11e7ff8825743e949828b4d52e5d69ff931a532e7a2d1"
+    assert sn.REVIEW_ADDRESS_ENV == "NEWSLETTER_REVIEW_ADDRESS"
     assert sn.LIST_ID == 4
-    assert sn.SENDER_ID == 2
-    assert sn.REPLY_TO == "hello@hoiboy.uk"
+    assert sn.SENDER_ID == 3
+    assert sn.REPLY_TO == "newsletter@hoiboy.uk"
     assert sn.UNSUBSCRIBE_PAGE_ID == "69fde04c25095576dc311f46"
     assert sn.CANONICAL_PREFIX == "https://hoiboy.uk/blogs/"
+
+
+@pytest.mark.parametrize("review_env", [None, "someone.else@example.test"])
+def test_prepare_refuses_an_unset_or_unpinned_review_address_before_any_call(
+    isolated: Path, monkeypatch: pytest.MonkeyPatch, review_env: str | None
+) -> None:
+    """#67: the review copy may only go to the pinned inbox, and a refusal costs nothing.
+
+    Unset and mismatched are the two ways a run can be pointed wrong; both must stop
+    before the draft exists, so nothing is left behind in Brevo either.
+    """
+    write_page(isolated, SLUG)
+    if review_env is None:
+        monkeypatch.delenv(sn.REVIEW_ADDRESS_ENV, raising=False)
+    else:
+        monkeypatch.setenv(sn.REVIEW_ADDRESS_ENV, review_env)
+    transport = mock.Mock()
+    with mock.patch.object(sn, "_api_call", transport):
+        with pytest.raises(sn.NewsletterError, match=sn.REVIEW_ADDRESS_ENV):
+            sn.prepare(SLUG, sn.STATE_FILE)
+    assert transport.call_count == 0
 
 
 def test_the_review_copy_goes_to_the_review_address_and_nowhere_else(
@@ -913,7 +949,8 @@ def test_the_review_copy_goes_to_the_review_address_and_nowhere_else(
 
     Pinning the constant is half the job; this asserts the value that actually
     reaches the sendTest call, so a change that rewired the recipient without
-    touching the constant is caught too.
+    touching the constant is caught too. Since #67 the suite's review inbox is the
+    made-up one the fixture pins; the real one is never in this public repo.
     """
     transport = ok_transport()
     prepare_then_confirmation(isolated, transport)
@@ -922,7 +959,7 @@ def test_the_review_copy_goes_to_the_review_address_and_nowhere_else(
     ][0]
     emails = test_send.kwargs["json"]["emailTo"]
 
-    assert emails == ["hoiboyuk@gmail.com"], (
+    assert emails == ["review.inbox@example.test"], (
         f"the review copy must go to the operator's review inbox and only there, "
         f"got {emails}"
     )
@@ -2319,6 +2356,7 @@ def test_nothing_the_sender_reads_relies_on_the_locale_encoding(
         "import send_newsletter as sn\n"
         f"sn.RENDERED_ROOT = pathlib.Path({str(isolated)!r})\n"
         f"sn.STATE_FILE = pathlib.Path({str(tmp_path / 'state.json')!r})\n"
+        f"sn.REVIEW_ADDRESS_SHA256 = {TEST_REVIEW_SHA256!r}\n"
         "store = {}\n"
         "def fake(method, path, **kw):\n"
         "    if path == '/v3/emailCampaigns' and method == 'POST':\n"
@@ -2347,7 +2385,11 @@ def test_nothing_the_sender_reads_relies_on_the_locale_encoding(
          str(driver)],
         capture_output=True,
         text=True,
-        env={"PATH": "/usr/bin:/bin", sn.API_KEY_ENV: "test-key-not-a-real-credential"},
+        env={
+            "PATH": "/usr/bin:/bin",
+            sn.API_KEY_ENV: "test-key-not-a-real-credential",
+            sn.REVIEW_ADDRESS_ENV: TEST_REVIEW,
+        },
     )
     assert proc.returncode == 0, (
         "a read without an explicit encoding reached production code:\n" + proc.stderr
