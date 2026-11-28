@@ -76,10 +76,21 @@ STATE_FILE = REPO_ROOT / ".newsletter-state.json"
 # #56 recorded in docs/brevo-api-setup.md and proved live with a real signup.
 BREVO_HOST = "https://api.brevo.com"
 LIST_ID = 4
-SENDER_ID = 2
-REPLY_TO = "hello@hoiboy.uk"
-REVIEW_ADDRESS = "hoiboyuk@gmail.com"
+# Bulk mail goes from newsletter@hoiboy.uk, Brevo sender 3, and replies come back to it
+# (operator 2026-11-28, #67: "all blogs and any other updates we send uses that"). The
+# Fastmail catch-all delivers those replies to the hello@hoiboy.uk inbox. hello@ itself
+# stays the address for one-to-one mail.
+SENDER_ID = 3
+REPLY_TO = "newsletter@hoiboy.uk"
 CANONICAL_PREFIX = "https://hoiboy.uk/blogs/"
+
+# The review copy goes to the operator's own test inbox (#67). This repo is public, so the
+# address is never written here: it comes from the environment, and only its SHA-256 is
+# pinned. That keeps the round-6 guarantee (a silently retargeted review address fails
+# loudly) without publishing a private address. The digest is of the address stripped
+# and lower-cased.
+REVIEW_ADDRESS_ENV = "NEWSLETTER_REVIEW_ADDRESS"
+REVIEW_ADDRESS_SHA256 = "b19239713c698e3cfba11e7ff8825743e949828b4d52e5d69ff931a532e7a2d1"
 
 # The campaign key is read from the environment and from nowhere else (AC 2.1). The
 # variable name ends in API_KEY on purpose: scripts/check-public-repo-secrets.py
@@ -682,6 +693,26 @@ def brevo_key_from_env() -> str:
     return key
 
 
+def review_address_from_env() -> str:
+    """The review copy's one recipient: from the environment, checked against the pin.
+
+    Unset or not the pinned address = refuse, before any Brevo call, so a review copy can
+    never go somewhere nobody approved. The message names the variable, never the value.
+    """
+    address = os.environ.get(REVIEW_ADDRESS_ENV, "").strip().lower()
+    if not address:
+        raise NewsletterError(
+            f"{REVIEW_ADDRESS_ENV} is not set. Export the operator's review inbox for this "
+            f"command (it is kept out of this repo, which is public)."
+        )
+    if hashlib.sha256(address.encode("utf-8")).hexdigest() != REVIEW_ADDRESS_SHA256:
+        raise NewsletterError(
+            f"{REVIEW_ADDRESS_ENV} is not the pinned review inbox. A different review "
+            f"address means a change to REVIEW_ADDRESS_SHA256 in a reviewed commit."
+        )
+    return address
+
+
 # ---------------------------------------------------------------------------
 # The two commands.
 # ---------------------------------------------------------------------------
@@ -772,6 +803,7 @@ def prepare(slug: str, state_path: Path | None = None) -> int:
     body_html = build_html(post, _read_template())
     payload = campaign_payload(post, slug, body_html)
     key = brevo_key_from_env()
+    review_to = review_address_from_env()
 
     _log("campaign_create_start", slug=slug, bytes=len(body_html))
     status, body = _api_call("POST", "/v3/emailCampaigns", json=payload, brevo_key=key)
@@ -788,7 +820,7 @@ def prepare(slug: str, state_path: Path | None = None) -> int:
     status, body = _api_call(
         "POST",
         f"/v3/emailCampaigns/{campaign_id}/sendTest",
-        json={"emailTo": [REVIEW_ADDRESS]},
+        json={"emailTo": [review_to]},
         brevo_key=key,
     )
     _expect(status, body, (204,), "send test")
