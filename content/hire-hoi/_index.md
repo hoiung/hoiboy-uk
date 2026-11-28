@@ -1,9 +1,9 @@
 ---
 title: "Hire Hoi"
-description: "Three ways to work with Hoi: AI consultancy for owner-operator teams, ICT consultancy, and a permanent sales role with a data centre provider, a reseller or a hardware vendor. Pick the track that fits."
+description: "Four ways to work with Hoi: AI consultancy for owner-operator teams, ICT consultancy, a permanent sales role with a data centre provider, a reseller or a hardware vendor, and websites and platforms for small businesses through SmallBizTransform. Pick the track that fits."
 ---
 
-Three tracks. Pick the one that fits, or use the menu.
+Four tracks. Pick the one that fits, or use the menu.
 
 ## AI Consultancy
 
@@ -22,3 +22,9 @@ Over ten years designing and building data centres, labs, offices, and commercia
 Changing career into sales, for data centres, resellers or hardware vendors. The details, plus a CV to view or download.
 
 [See Permanent Roles](/hire-hoi/permanent-roles/)
+
+## SmallBizTransform
+
+Websites and platforms with automation for small businesses. You see it working before you commit.
+
+[See SmallBizTransform](/hire-hoi/smallbiztransform/)
