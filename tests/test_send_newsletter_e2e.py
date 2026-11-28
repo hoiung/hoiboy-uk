@@ -33,6 +33,7 @@ sender has no delete path and must not gain one, and neither does this test.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -70,6 +71,15 @@ def isolated(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setattr(sn, "RENDERED_ROOT", rendered)
     monkeypatch.setattr(sn, "STATE_FILE", tmp_path / ".newsletter-state.json")
     monkeypatch.setenv(sn.API_KEY_ENV, "test-key-not-a-real-credential")
+    # The review inbox (#67): a live run uses the operator's own, exported and checked
+    # against the real pin; otherwise a made-up inbox pinned the same way, because the
+    # real address is never in this public repo.
+    if not os.environ.get(sn.REVIEW_ADDRESS_ENV, "").strip():
+        fake_inbox = "review.inbox@example.test"
+        monkeypatch.setenv(sn.REVIEW_ADDRESS_ENV, fake_inbox)
+        monkeypatch.setattr(
+            sn, "REVIEW_ADDRESS_SHA256", hashlib.sha256(fake_inbox.encode("utf-8")).hexdigest()
+        )
     sn._COUNTERS.clear()
     BACKEND["path"] = tmp_path / "fake-brevo.json"
     return rendered
@@ -148,7 +158,7 @@ def test_the_review_copy_names_only_the_review_address(isolated: Path) -> None:
 
     tests = [c for c in transport.call_args_list if c.args[1].endswith("/sendTest")]
     assert len(tests) == 1
-    assert tests[0].kwargs["json"]["emailTo"] == [sn.REVIEW_ADDRESS]
+    assert tests[0].kwargs["json"]["emailTo"] == [sn.review_address_from_env()]
 
 
 def test_the_chain_stops_dead_without_the_token(isolated: Path) -> None:
