@@ -184,7 +184,7 @@ curl -s -X POST -H "api-key: $BREVO_API_KEY" -H "content-type: application/json"
   -d '{
     "templateName": "C - 1h reminder",
     "subject": "In an hour - Google Meet link inside",
-    "sender": {"name": "Hoi Boy", "email": "hello@hoiboy.uk"},
+    "sender": {"name": "Hoi Ung", "email": "hello@hoiboy.uk"},
     "htmlContent": "<p>Hi {{ params.attendee }},</p><p>We are on in an hour ({{ params.event_time }} UK).</p><p>Google Meet: {{ params.meeting_url }}</p><p>Hoi</p>",
     "isActive": true
   }' \
@@ -795,9 +795,14 @@ Fastmail catch-all delivers replies to the hello@hoiboy.uk inbox. hello@ (sender
 for one-to-one mail and the AGIT sign-up welcome.
 
 Since #68 (2026-11-28) every email from this Brevo account shows the name "Hoi Boy":
-senders 2 and 3, all nine transactional templates, and the operator alert in
-`functions/api/brevo-webhook.js`. The blog sender passes sender 3 by id, so Brevo fills in
-the stored name. A new sender, template or campaign uses "Hoi Boy" too.
+senders 2 and 3, the double opt-in and AGIT welcome templates (7, 27, 28), the operator's
+pre-call brief (template 6) and the operator alert in `functions/api/brevo-webhook.js`. The
+blog sender passes sender 3 by id, so Brevo fills in the stored name. A new sender, template
+or campaign uses "Hoi Boy" too.
+
+The one exception is consulting clients: they hear from "Hoi Ung". Templates 1 to 5 (the
+Cal.com booking confirmation, 24 hour and 1 hour reminders, reschedule and cancellation)
+carry that name in their own sender, and so does any new email to a consulting client.
 
 The review copy goes to the operator's own test inbox. That address is private and this
 repo is public, so `--prepare` reads it from `NEWSLETTER_REVIEW_ADDRESS` and accepts it
@@ -990,7 +995,7 @@ curl -s -X POST -H "api-key: $BREVO_API_KEY" -H "content-type: application/json"
   -d '{
     "templateId": 3,
     "to": [...],
-    "replyTo": {"email": "hello@hoiboy.uk", "name": "Hoi Boy"},
+    "replyTo": {"email": "hello@hoiboy.uk", "name": "Hoi Ung"},
     "params": {...}
   }' \
   "https://api.brevo.com/v3/smtp/email"
