@@ -101,6 +101,8 @@ strong, b { font-weight: 550; }
 .mark-yellow { color: #f5b301; }
 .mark-green { color: #2ea043; }
 .mark-red { color: #e5322d; }
+.mark-orange { color: #ff5a1f; } /* SmallBizTransform's own logo orange (smallbiztransform#12) */
+.mark-blue { color: #2f81f7; }
 
 .main { min-width: 0; max-width: 42rem; }
 .breadcrumbs {
