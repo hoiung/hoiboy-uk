@@ -165,7 +165,7 @@ s.quit()
 
 ```bash
 curl -s -X POST -H "api-key: $BREVO_API_KEY" -H "content-type: application/json" \
-  -d '{"name":"Hoi","email":"hello@hoiboy.uk"}' \
+  -d '{"name":"Hoi Boy","email":"hello@hoiboy.uk"}' \
   "https://api.brevo.com/v3/senders"
 ```
 
@@ -184,7 +184,7 @@ curl -s -X POST -H "api-key: $BREVO_API_KEY" -H "content-type: application/json"
   -d '{
     "templateName": "C - 1h reminder",
     "subject": "In an hour - Google Meet link inside",
-    "sender": {"name": "Hoi", "email": "hello@hoiboy.uk"},
+    "sender": {"name": "Hoi Boy", "email": "hello@hoiboy.uk"},
     "htmlContent": "<p>Hi {{ params.attendee }},</p><p>We are on in an hour ({{ params.event_time }} UK).</p><p>Google Meet: {{ params.meeting_url }}</p><p>Hoi</p>",
     "isActive": true
   }' \
@@ -790,9 +790,14 @@ in a public repo.
 ### The sender and the review inbox
 
 Since #67 (2026-11-28) every bulk email, the blog newsletter and AGIT updates alike, goes
-from `Hoi <newsletter@hoiboy.uk>`, Brevo sender 3, with reply-to the same address. The
+from `Hoi Boy <newsletter@hoiboy.uk>`, Brevo sender 3, with reply-to the same address. The
 Fastmail catch-all delivers replies to the hello@hoiboy.uk inbox. hello@ (sender 2) stays
 for one-to-one mail and the AGIT sign-up welcome.
+
+Since #68 (2026-11-28) every email from this Brevo account shows the name "Hoi Boy":
+senders 2 and 3, all nine transactional templates, and the operator alert in
+`functions/api/brevo-webhook.js`. The blog sender passes sender 3 by id, so Brevo fills in
+the stored name. A new sender, template or campaign uses "Hoi Boy" too.
 
 The review copy goes to the operator's own test inbox. That address is private and this
 repo is public, so `--prepare` reads it from `NEWSLETTER_REVIEW_ADDRESS` and accepts it
@@ -985,7 +990,7 @@ curl -s -X POST -H "api-key: $BREVO_API_KEY" -H "content-type: application/json"
   -d '{
     "templateId": 3,
     "to": [...],
-    "replyTo": {"email": "hello@hoiboy.uk", "name": "Hoi"},
+    "replyTo": {"email": "hello@hoiboy.uk", "name": "Hoi Boy"},
     "params": {...}
   }' \
   "https://api.brevo.com/v3/smtp/email"
