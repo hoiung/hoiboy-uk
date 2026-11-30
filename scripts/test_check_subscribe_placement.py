@@ -94,6 +94,7 @@ ALL_SUPPRESSED = [
     "hire-hoi/ai-consultancy/portfolio/cu-architects/index.html",
     "hire-hoi/ict-consultancy/index.html",
     "hire-hoi/permanent-roles/index.html",
+    "hire-hoi/smallbiztransform/index.html",
     "404.html",
 ]
 
