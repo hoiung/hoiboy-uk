@@ -355,12 +355,12 @@ th, td { border: 1px solid var(--rule); padding: 0.4rem 0.75rem; text-align: lef
 th { background: var(--bg-card); font-weight: 600; }
 
 /* Wide-content tables (e.g. /legal/sub-processors/): fixed layout, smaller font, scoped column widths */
-.sub-processor-table { width: 100%; overflow-x: auto; }
+.sub-processor-table { width: 100%; overflow-x: auto; position: relative; }
 .sub-processor-table table { width: 100%; table-layout: fixed; font-size: 0.82rem; margin: 1rem 0; }
-.sub-processor-table th, .sub-processor-table td { padding: 0.3rem 0.5rem; word-wrap: break-word; overflow-wrap: break-word; vertical-align: top; }
+.sub-processor-table th, .sub-processor-table td { padding: 0.3rem 0.5rem; word-wrap: break-word; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 12 6 6; vertical-align: top; }
 .sub-processor-table th { font-size: 0.78rem; }
 .sub-processor-table th:nth-child(5), .sub-processor-table td:nth-child(5) { width: 14%; }
-.sub-processor-table th:nth-child(6), .sub-processor-table td:nth-child(6) { width: 13%; word-break: break-all; }
+.sub-processor-table th:nth-child(6), .sub-processor-table td:nth-child(6) { width: 13%; overflow-wrap: anywhere; }
 .sub-processor-table th:nth-child(7) { width: 11%; }
 .sub-processor-table td:nth-child(7) { width: 11%; white-space: nowrap; }
 
@@ -368,11 +368,57 @@ th { background: var(--bg-card); font-weight: 600; }
    for its overflow-x behaviour only (hoiboy-uk#54 AC 2.11: reuse, don't add a second
    mechanism, AP #10). It must NOT inherit the nth-child column tuning, which is measured
    for the 7-column sub-processor table: on the 6-column matrix those rules pin the last
-   two service columns to 13-14% and apply `word-break: break-all`, which splits a price
-   mid-word. Specificity has to beat `.sub-processor-table td:nth-child(N)` (0,2,1), hence
-   the doubled class. */
+   two service columns to 13-14% and apply `overflow-wrap: anywhere`, which can split a
+   price mid-word. Specificity has to beat `.sub-processor-table td:nth-child(N)` (0,2,1),
+   hence the doubled class. */
 .sub-processor-table.pricing-matrix-table th:nth-child(5), .sub-processor-table.pricing-matrix-table td:nth-child(5),
-.sub-processor-table.pricing-matrix-table th:nth-child(6), .sub-processor-table.pricing-matrix-table td:nth-child(6) { width: auto; word-break: normal; }
+.sub-processor-table.pricing-matrix-table th:nth-child(6), .sub-processor-table.pricing-matrix-table td:nth-child(6) { width: auto; overflow-wrap: break-word; }
+
+/* The same wrappers on a phone: the mobile-table-scroll pattern (the operator's rule for
+   wide tables on phones, first built for dancesimple-org#6). Squeezed into 390px a 7-column
+   table split words mid-word ("Anthr opic"), so on mobile the table keeps a readable width
+   and scrolls sideways instead. The hint shows only while the table overflows
+   (static/js/table-scroll-hint.js tags a wrapper that fits with `fits`; without JS the hint
+   stays, the safe side). The native scrollbar is hidden because phones flash it before any
+   touch; the script's thin thumb shows only while the table is being swiped. Desktop keeps
+   the layout above and its native scrollbar. The doubled `content` line is the alt-text
+   syntax: browsers that support it hide the hint from screen readers. */
+.sub-processor-table::after {
+  content: "Swipe right to see the rest of the table";
+  content: "Swipe right to see the rest of the table" / "";
+  display: none;
+}
+.table-scroll-thumb { display: none; }
+@media (max-width: 768px) {
+  .sub-processor-table table { min-width: 46rem; font-size: 0.8rem; margin-bottom: 0; }
+  .sub-processor-table th { font-size: 0.8rem; }
+  .sub-processor-table th, .sub-processor-table td { hyphens: manual; }
+  .sub-processor-table { scrollbar-width: none; }
+  .sub-processor-table::-webkit-scrollbar { display: none; }
+  .sub-processor-table::after {
+    display: block;
+    position: sticky;
+    left: 0;
+    width: max-content;
+    margin-top: 0.10rem;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--fg-muted);
+  }
+  .sub-processor-table.fits::after { display: none; }
+  .table-scroll-thumb {
+    display: block;
+    position: sticky;
+    left: 0;
+    height: 4px;
+    margin-top: 0.5rem;
+    border-radius: 999px;
+    background: var(--fg-muted);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .sub-processor-table.is-scrolling .table-scroll-thumb { opacity: 1; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
