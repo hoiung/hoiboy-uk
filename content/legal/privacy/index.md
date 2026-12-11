@@ -1,10 +1,10 @@
 ---
 title: Privacy Notice
 date: 2026-05-09
-lastmod: 2026-10-15
+lastmod: 2026-12-11
 description: Privacy Notice for HOIBOY AI LTD covering site personal data and consultancy engagements (including meeting recordings and AI-transcription).
 hideDate: true
-version: 1.7.0
+version: 1.7.1
 ---
 
 <!-- iamhoi-exempt -->
@@ -45,7 +45,7 @@ This notice covers two scopes:
 
 This section applies ONLY to clients with a signed engagement-letter. Pre-engagement Cal.com discovery calls are NEVER recorded.
 
-I take digital notes during our calls. Typed by hand, occasionally backed by an audio recording that I transcribe and summarise locally with AI assistance. The purpose is personal accuracy: I cross-check notes against the transcript so the brief matches what you said.
+I take digital notes during our calls. Typed by hand, occasionally backed by an audio recording that I transcribe on my own computer. I use AI tools in the work, including to summarise our calls. Before an AI service reads a call transcript, I remove the names of the people on the call, email addresses, phone numbers and sums of money from it, on my own computer. The purpose is personal accuracy: I cross-check notes against the transcript so the brief matches what you said.
 
 Audio is deleted within 7 days of transcript verification. The transcript is deleted once we've locked the scope in writing. The brief itself I keep per HMRC's 6-year business-record rule.
 
