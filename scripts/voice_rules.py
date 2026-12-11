@@ -3,8 +3,8 @@
 Single source of truth for operator-voice guard rules.
 
 Canonical Python copy of the rules described in the human-readable companion
-`dotfiles/voice/base/VOICE_PROFILE.md` Section 8 (anti-vocabulary) and Section 19
-(banned phrases / AI tells the operator never makes).
+`dotfiles/voice/base/VOICE_PROFILE.md` §8 (anti-vocabulary and the banned
+phrases).
 
 This module is consumed by `check-ai-writing-tells.py` — the canonical hook here,
 plus a byte-identical vendored copy of BOTH files in every voice-guarded consumer.
@@ -249,7 +249,7 @@ if _overlap:
     )
 
 # ---------------------------------------------------------------------------
-# Banned phrases — VOICE_PROFILE Section 19 (case-insensitive)
+# Banned phrases — VOICE_PROFILE §8 "BANNED phrases" (case-insensitive substring)
 # ---------------------------------------------------------------------------
 BANNED_PHRASES: tuple[str, ...] = (
     "It's worth noting that",
@@ -259,6 +259,11 @@ BANNED_PHRASES: tuple[str, ...] = (
     "Throughout my career, I have",
     "I am excited to explore opportunities",
     "I am writing to express my interest",
+    # dotfiles#588: 0 hits in his corpus, his gated consulting copy, autoapply's queued
+    # letters and CVs, and every tracked file of the 7 voice repos (2026-12-11).
+    "important to note",
+    "In an era where",
+    "fast-paced world",
 )
 
 # ---------------------------------------------------------------------------

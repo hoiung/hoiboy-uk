@@ -38,6 +38,7 @@ Exit codes:
 from __future__ import annotations
 
 import argparse
+import bisect
 import sys
 from datetime import date
 from pathlib import Path
@@ -608,25 +609,44 @@ def _check_rule_of_three(text: str, file: str) -> list[Finding]:
     return findings
 
 
-def _sentence_word_counts(text: str) -> list[int]:
-    # Strip markdown table rows / fences before sentence splitting.
-    prose_lines = []
+def _sentences_with_lines(text: str) -> list[tuple[int, str, int]]:
+    """(line_no, sentence, word_count) for each prose sentence, in order.
+
+    Prose lines (no fences, table rows, headings or list lines) are joined into one
+    string so a sentence may wrap across lines, as before; each sentence keeps the
+    line it STARTS on (1-based, in `text`), so a finding can name where to look
+    (dotfiles#588 AC 4.1). Sentences with no words are dropped.
+    """
+    prose_parts: list[str] = []
+    part_starts: list[int] = []   # offset of each part in the joined prose
+    part_lines: list[int] = []    # its line number in `text`
+    offset = 0
     in_fence = False
-    for line in text.split("\n"):
+    for line_no, line in enumerate(text.split("\n"), 1):
         s = line.strip()
         if s.startswith("```"):
             in_fence = not in_fence
             continue
         if in_fence or s.startswith("|") or s.startswith("#") or LIST_LINE_PATTERN.match(line):
             continue
-        prose_lines.append(_strip_markup(line))
-    prose = " ".join(prose_lines)
-    counts: list[int] = []
-    for sent in SENTENCE_SPLIT_PATTERN.split(prose):
+        part = _strip_markup(line)
+        part_starts.append(offset)
+        part_lines.append(line_no)
+        prose_parts.append(part)
+        offset += len(part) + 1   # the " " the join adds
+    prose = " ".join(prose_parts)
+    out: list[tuple[int, str, int]] = []
+    starts = [0] + [m.end() for m in SENTENCE_SPLIT_PATTERN.finditer(prose)]
+    ends = [m.start() for m in SENTENCE_SPLIT_PATTERN.finditer(prose)] + [len(prose)]
+    for start, end in zip(starts, ends):
+        sent = prose[start:end]
         n = len(WORD_TOKEN_PATTERN.findall(sent))
-        if n > 0:
-            counts.append(n)
-    return counts
+        if n == 0:
+            continue
+        first_char = start + (len(sent) - len(sent.lstrip()))
+        line_no = part_lines[bisect.bisect_right(part_starts, first_char) - 1]
+        out.append((line_no, sent.strip(), n))
+    return out
 
 
 def _pop_stdev(xs: list[int]) -> float:
@@ -639,8 +659,12 @@ def _pop_stdev(xs: list[int]) -> float:
 
 def _check_rhythm_uniform(text: str, file: str) -> list[Finding]:
     """RHYTHM_UNIFORM: a run of K+ consecutive sentences all in the AI smooth
-    band (LOW..HIGH words) with low variance. Hoi's rhythm is lumpy."""
-    counts = _sentence_word_counts(text)
+    band (LOW..HIGH words) with low variance. Hoi's rhythm is lumpy.
+
+    The finding carries the line of the run's first sentence and its first words,
+    so the agent rewriting the draft can find the run (dotfiles#588 AC 4.1)."""
+    sentences = _sentences_with_lines(text)
+    counts = [n for _, _, n in sentences]
     findings: list[Finding] = []
     run_start = None
     for i, n in enumerate(counts):
@@ -652,10 +676,13 @@ def _check_rhythm_uniform(text: str, file: str) -> list[Finding]:
         if run_start is not None:
             run = counts[run_start : i + 1]
             if len(run) >= RHYTHM_UNIFORM_RUN and _pop_stdev(run) <= RHYTHM_UNIFORM_MAX_STDEV:
+                first_line, first_sentence, _ = sentences[run_start]
+                first_words = " ".join(first_sentence.split()[:8])
                 findings.append(Finding(
-                    file, 0, "RHYTHM_UNIFORM",
+                    file, first_line, "RHYTHM_UNIFORM",
                     f"{len(run)} consecutive sentences in {RHYTHM_UNIFORM_LOW}-"
-                    f"{RHYTHM_UNIFORM_HIGH} word band, stdev {_pop_stdev(run):.1f}",
+                    f"{RHYTHM_UNIFORM_HIGH} word band, stdev {_pop_stdev(run):.1f}; "
+                    f'run starts: "{first_words}..."',
                 ))
                 run_start = None  # report once per run, then reset
     return findings

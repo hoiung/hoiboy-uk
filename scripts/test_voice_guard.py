@@ -165,6 +165,19 @@ class TestParityWithCanonical:
     def test_cutoff_constant(self):
         assert vr.HOIBOY_CUTOFF_DATE == date(2026, 4, 7)
 
+    # dotfiles#588: one hit case per phrase added to BANNED_PHRASES, scanned
+    # inside markers the way a draft is (synthetic text).
+    @pytest.mark.parametrize("line", [
+        "It is important to note that the new release ships on Friday.",
+        "In an era where every shop sells online, the old ways fade.",
+        "Teams struggle to keep up in a fast-paced world of releases.",
+    ])
+    def test_new_banned_phrase_flags(self, tmp_path, line):
+        assert vr.BANNED_PHRASES_PATTERN.search(line)
+        f = tmp_path / "draft.md"
+        f.write_text(f"<!-- iamhoi -->\n{line}\n<!-- iamhoiend -->\n", encoding="utf-8")
+        assert [x.type for x in cvt.scan_file(f, tmp_path, mode="blog")] == ["AI_PHRASE"]
+
 
 # 5. Decision matrix - default skip
 class TestDecisionMatrix:
@@ -256,6 +269,19 @@ class TestStructuralDetectors:
             "8 uniform AI sentences MUST flag RHYTHM_UNIFORM"
         assert cvt._check_rhythm_uniform(self.HOI_LUMPY_RHYTHM, "hoi") == [], \
             "Hoi's lumpy short+long rhythm must NOT flag"
+
+    def test_rhythm_uniform_reports_line(self):
+        # dotfiles#588 AC 4.1: the finding names the line of the run's first
+        # sentence and its first words, so the run can be found and rewritten.
+        # Lines 1-4: a heading, a blank, a short lumpy line, a blank; the uniform
+        # run starts on line 5, one sentence per line (a wrapped draft).
+        text = "# A heading\n\nShort one. Then done.\n\n" + "\n".join(
+            s + "." for s in self.AI_RHYTHM.split(". ")
+        ).replace("..", ".")
+        findings = cvt._check_rhythm_uniform(text, "draft.md")
+        assert len(findings) == 1, f"one uniform run, one finding; got {findings}"
+        assert findings[0].line == 5, f"run starts on line 5; got {findings[0].line}"
+        assert 'run starts: "The system processes the incoming requests' in findings[0].detail
 
     def test_run_structural_checks_aggregates_all_three(self):
         combined = "\n\n".join([self.AI_STAT_STACK, self.AI_RULE_OF_THREE, self.AI_RHYTHM])
