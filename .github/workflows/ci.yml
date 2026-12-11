@@ -261,6 +261,11 @@ jobs:
       - name: Partner disclosure surfaces (the notice covers every page naming her)
         run: python3 -m pytest tests/test_partner_disclosure_surfaces.py -q
 
+      # The legal pages say what MSA §13 says about AI call summaries (dotfiles#588).
+      # Source-only (it reads content/legal/), so it runs before the build.
+      - name: AI call-summary disclosure (the legal pages match MSA §13)
+        run: python3 -m pytest tests/test_ai_summary_disclosure.py -q
+
       # The AGIT story counter says "keep writing" in red and "long enough" in
       # green, so those colours carry meaning and have to be legible on both
       # themes. No single hex can be: AA needs relative luminance <= 0.173550 on
