@@ -1,10 +1,10 @@
 ---
 title: Sub-processors
 date: 2026-05-09
-lastmod: 2026-10-15
+lastmod: 2026-12-11
 description: HOIBOY AI LTD sub-processor list - vendor names, services, data categories, locations, transfer mechanisms, DPA references.
 hideDate: true
-version: 1.5.0
+version: 1.5.1
 ---
 
 <!-- iamhoi-exempt -->
@@ -85,7 +85,7 @@ Brevo's DPA link, processing location (EU, Brevo France) and UK-to-EU transfer m
 
 ## Cross-references
 
-- **MSA §13** Notes, AI-assisted summaries, and data handling - 7-day audio / scope-lock transcript / HMRC-6yr brief retention; nothing leaves the workstation; 24h breach-notification.
+- **MSA §13** Notes, AI-assisted summaries, and data handling - 7-day audio / scope-lock transcript / HMRC-6yr brief retention; AI summaries made from cleaned transcripts (the Anthropic row above); 24h breach-notification.
 - **SOW §7.7** Recording + AI-transcription anchor - controller-classification + activation gate + retention table.
 - **DPA Schedule Annex 2** - source-of-truth canonical version of this list (per-engagement attached to each MSA + SOW).
 - **[Privacy Notice](https://hoiboy.uk/legal/privacy/)** - data-subject-facing Privacy Notice for site visitors and engaged clients.
