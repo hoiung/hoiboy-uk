@@ -99,3 +99,5 @@ This page is reviewed at:
 - Ad-hoc on vendor delisting notice or material vendor change.
 
 Last reviewed: 2026-07-28.
+
+{{< versioned-script "js/table-scroll-hint.js" >}}
