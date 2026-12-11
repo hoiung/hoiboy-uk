@@ -118,7 +118,7 @@ When in doubt, cut. Hoi can add a real detail back in seconds. Debugging a fabri
 
 delve, spearhead, seamless, innovative (CV-speak sense), impactful (adjective CV-speak), facilitate, furthermore, moreover, pivotal, tapestry, realm, underscore, meticulous, beacon, testament, holistic, unpack (metaphor), strategic initiative, drive measurable impact, committed to excellence, dedicated team player, cross-functional collaboration. (Words the operator confirmed he uses naturally, e.g. leverage, synergy, stakeholder, robust, landscape, dynamic, deliverable, bandwidth, align/alignment, actionable, resonate, iterate, crucial, invaluable, low-hanging fruit, touch base, circle back, moving forward, at scale, gain traction, reach out, results-driven, detail-oriented, proven track record, cutting-edge, ecosystem, are NOT banned; canonical: `voice_rules.py`.)
 
-**Banned phrases**: "It's worth noting that", "It's important to remember", "Throughout my career, I have…", "I am excited to explore opportunities", "I am writing to express my interest", "Moreover/Furthermore/Additionally/In summary" as transitions.
+**Banned phrases**: "It's worth noting that", "It's important to remember", "important to note", "In an era where", "fast-paced world" (with or without the hyphen), "Throughout my career, I have…", "I am excited to explore opportunities", "I am writing to express my interest", "Moreover/Furthermore/Additionally/In summary" as transitions.
 
 ## KEEP these (authentic Hoi, do NOT strip)
 
@@ -209,7 +209,7 @@ Back to voice prose, scanned.
 | No | Yes | Yes | SKIP (legacy cutoff) |
 | No | Yes | No | Scan tagged regions only |
 
-**Severity**: em dashes, banned words (~60 from `voice_rules.py`), banned phrases (6), smart quotes, unicode arrows = HARD FAIL. Bold-first bullets and negation framing = WARN.
+**Severity**: em dashes, banned words (`BANNED_WORDS` in `voice_rules.py`), banned phrases (`BANNED_PHRASES` in `voice_rules.py`), smart quotes, unicode arrows = HARD FAIL. Bold-first bullets and negation framing = WARN.
 
 **Troubleshooting**:
 
