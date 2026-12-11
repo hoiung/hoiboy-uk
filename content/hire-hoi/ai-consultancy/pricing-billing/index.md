@@ -167,3 +167,5 @@ My rates are my rates; I do not negotiate on price. If the budget is not there r
 ---
 
 HOIBOY AI LTD, registered in England and Wales (Companies House 17211412). VAT registration: pending HMRC issuance. Contact: hello@hoiboy.uk.
+
+{{< versioned-script "js/table-scroll-hint.js" >}}
