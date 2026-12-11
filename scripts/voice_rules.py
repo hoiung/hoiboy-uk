@@ -264,6 +264,7 @@ BANNED_PHRASES: tuple[str, ...] = (
     "important to note",
     "In an era where",
     "fast-paced world",
+    "fast paced world",
 )
 
 # ---------------------------------------------------------------------------

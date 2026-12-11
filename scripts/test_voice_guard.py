@@ -171,6 +171,7 @@ class TestParityWithCanonical:
         "It is important to note that the new release ships on Friday.",
         "In an era where every shop sells online, the old ways fade.",
         "Teams struggle to keep up in a fast-paced world of releases.",
+        "Teams struggle to keep up in a fast paced world of releases.",
     ])
     def test_new_banned_phrase_flags(self, tmp_path, line):
         assert vr.BANNED_PHRASES_PATTERN.search(line)

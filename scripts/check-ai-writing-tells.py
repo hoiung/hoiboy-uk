@@ -636,8 +636,9 @@ def _sentences_with_lines(text: str) -> list[tuple[int, str, int]]:
         offset += len(part) + 1   # the " " the join adds
     prose = " ".join(prose_parts)
     out: list[tuple[int, str, int]] = []
-    starts = [0] + [m.end() for m in SENTENCE_SPLIT_PATTERN.finditer(prose)]
-    ends = [m.start() for m in SENTENCE_SPLIT_PATTERN.finditer(prose)] + [len(prose)]
+    splits = list(SENTENCE_SPLIT_PATTERN.finditer(prose))
+    starts = [0] + [m.end() for m in splits]
+    ends = [m.start() for m in splits] + [len(prose)]
     for start, end in zip(starts, ends):
         sent = prose[start:end]
         n = len(WORD_TOKEN_PATTERN.findall(sent))
@@ -1044,7 +1045,8 @@ def main() -> int:
     print(f"TOTAL: {len(all_findings)} tells in {len(files_to_scan)} files")
     print()
     print("Fix: dotfiles/voice/base/VOICE_PROFILE.md Sections 8 + 19")
-    print("Wrap quoted/example prose in <!-- iamhoi-skip --> ... <!-- iamhoi-skipend -->")
+    if set(by_type) - {"STAT_STACK", "RULE_OF_THREE", "RHYTHM_UNIFORM"}:
+        print("Wrap quoted/example prose in <!-- iamhoi-skip --> ... <!-- iamhoi-skipend -->")
     return 1
 
 
