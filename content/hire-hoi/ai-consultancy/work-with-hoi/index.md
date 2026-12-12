@@ -127,7 +127,7 @@ I built my own multi-agent harness and run it on every repo I own (linked on the
 
 I shipped [ebay-seller-tool](https://github.com/hoiung/ebay-seller-tool), an MCP server I use on my own businesses. Commercial use, not a toy.
 
-I run a live [automated pullback swing trading platform](https://hoiboy.uk/blogs/trading/) on real capital. I designed it, Claude implemented, I babysit it daily. Nearly fourteen thousand commits and counting.
+I run a live [automated pullback swing trading platform](https://hoiboy.uk/blogs/trading/) on real capital. I designed it and I babysit it daily. Nearly fourteen thousand commits and counting.
 
 The harness I install in your business is not a theoretical pattern. It is the one that survives contact with my own code (which is the one harness anyone honestly should be selling).
 
