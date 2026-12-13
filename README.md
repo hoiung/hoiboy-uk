@@ -14,7 +14,7 @@ The SST3 workflow lives at: https://github.com/hoiung/sst3-ai-harness
 
 What it gives this project:
 - Issue-first scoping with quality mantras and verbatim guardrails
-- Mandatory Ralph Review (Haiku → Sonnet → Opus tiers, planning-only) before merge
+- Mandatory Ralph Review (preflight script → Sonnet → Opus tiers, planning-only) before merge
 - Voice profile RAG (no AI tells, no em dashes, sentences sound like Hoi)
 - "Fail fast, fix everything, no deferrals" engineering rules
 - Cross-boundary contract verification (config keys, frontmatter schemas, deploy chain)
