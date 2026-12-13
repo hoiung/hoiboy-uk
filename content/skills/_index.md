@@ -10,9 +10,9 @@ One pack ships live today. The rest follow if this one finds an audience.
 
 ## Ralph Review Trio
 
-Three Claude models reading the same diff at increasing depth. Haiku runs surface checks first. If it passes, Sonnet runs logic checks. If that passes, Opus runs architectural review. Any tier fails, the whole loop restarts from Tier 1.
+Three Claude models reading the same diff at increasing depth. Haiku runs surface checks first. If it passes, Sonnet runs logic checks. If that passes, Opus runs architectural review. Any tier fails, the fix gets a Sonnet check and the next tier runs.
 
-The rule that makes it work: restart-on-fail. Pass means all three tiers passed in a row against the same final code.
+The rule that makes it work: every fix gets checked. Pass means each tier passed, or its fault was fixed and the fix passed a check.
 
 ### Install
 
