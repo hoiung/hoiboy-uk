@@ -22,7 +22,7 @@ Small businesses actually get the least support from governments, grants and inv
 
 I know this because I've tried to apply for grants and loans for many years as an entrepreneur. There isn't much out there, and even when something is available, we don't always check their boxes.
 
-So my mission is simple: help small businesses succeed and survive, by making going digital affordable and accessible.
+So my mission is simple: help small businesses succeed and survive, by making it affordable and accessible for them to go digital.
 
 ## Why Small Businesses Get Left Behind
 
@@ -41,6 +41,20 @@ That doesn't mean you should be left behind, because that hurts your business's 
 So I built my own way of making it affordable. I've spent 4 months of hard work building a specialised AI web builder, and it's constantly fine-tuned.
 
 It lets me build efficiently, so the cost to build is lower, and I pass that saving on to you!
+
+It's specialised in small business websites, and every website it builds is:
+
+- Robust and stable. Every page goes through automatic checks before you ever see it, and the builder fixes whatever fails.
+- Fast. It's hosted on Cloudflare's global network, the fonts are stored with the site, and photos load as you scroll down.
+- Ready for search (SEO and GEO). Each website has its own page title, and it tells Google and AI tools like ChatGPT that they're welcome to read it. (GEO, generative engine optimisation, means getting found through AI tools.)
+- Ready to share. Post your link on WhatsApp, Facebook, LinkedIn or X and it shows a proper preview card with your name, logo and a photo. You get a tab icon and a phone home-screen icon too.
+- Checked on every screen size. It's tested on a phone and on a computer screen for clashes: no sideways scrolling, no words cut off, and nothing hidden under something else.
+- Easy to read. The text and background colours meet the accessibility contrast standard, and nothing keeps moving for visitors who've asked their phone for less motion.
+- Built from reusable modules. Hundreds of modules and reusable components (and growing), built to work with each other, so your website gets its own look in your brand (or a new brand, if you don't have one yet).
+- Modern. Up-to-date designs, fonts and technology, and for some types of business, a looping video at the top of the page.
+- True to your business. Your opening hours, Google reviews (in Google's own order) and photos come straight from your business's details, so nothing is made up.
+
+That's where the fine-tuning comes in. Every time I find a problem on any website it builds, I fix it in the builder and add a check for it, so every website after that gets the fix too.
 
 (Like everything else I build these days, I built it with my [SST3-AI-Harness](https://github.com/hoiung/sst3-ai-harness).)
 
