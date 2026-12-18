@@ -3,7 +3,7 @@ title: "I Build Your Website First. You Only Pay If You Like It."
 date: 2026-12-18T16:20:00+00:00
 draft: false
 slug: smallbiztransform-is-live
-categories: [entrepreneurship]
+categories: [entrepreneurship, tech-ai]
 tags: [smallbiztransform, small-business, websites, automation, ai, launch]
 description: "SmallBizTransform is live. I spent 4 months building an AI web builder, so small businesses can get a website with no upfront risk and a low monthly cost."
 ---
