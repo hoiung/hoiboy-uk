@@ -44,3 +44,4 @@
 /blogs/perfectionism-is-a-waste-of-time/
 /blogs/fighting-whatsapp-spam-bots/
 /blogs/mt5-trading-bots-catch-up/
+/blogs/smallbiztransform-is-live/
