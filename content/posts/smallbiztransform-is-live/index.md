@@ -59,11 +59,10 @@ Bug fixes are free as part of your subscription, small changes to your photos an
 
 ## A Launch Offer for Friends and Family
 
-If you're a friend or family, or a friend of a friend, I'm doing a launch offer for the next 3 months (until 18 March 2027):
+If you're a friend or family, or a friend of a friend, I'm doing a launch offer:
 
 - **Design and build: £0**
-- **First month: free**
-- **After that: from £5.78 to £18.87 a month**, depending on how complex your website is.
+- **Each month: 50% off** the normal monthly price, for as long as you stay.
 
 Just mention it when you get in touch.
 
