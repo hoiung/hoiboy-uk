@@ -22,6 +22,8 @@ I've worked in tech for over 20 years, and I have seen and experienced the strug
 
 If you're a plumber, an electrician, a hairdresser, a tutor or a massage therapist, you're busy doing what you're good at. A big upfront bill for a website is hard to justify. A freelancer in the UK can charge £1,500 to £3,000 for a five-page website, and an agency £3,000 to £5,000 (those prices were checked on 31 October 2026, and the comparison is on the [SmallBizTransform home page](https://smallbiztransform.com/), so you can see for yourself).
 
+There are sites like Wix and Squarespace, which are subscription based, but they still expect you to build it yourself (who has the time?!). And there are even vibe coders (people who build websites by prompting AI) offering £500 a pop, and that excludes hosting costs, which you still need to factor in.
+
 And a one-off website can leave you on your own when it breaks or goes down... then what?
 
 That doesn't mean you should be left behind, because that hurts your business's success and survival. So my mission is simple: help small businesses succeed and survive, by making going digital affordable.
