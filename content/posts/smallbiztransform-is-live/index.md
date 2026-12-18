@@ -48,21 +48,20 @@ Already have a website and want it modernised? Email it over. I'll build you a b
 
 ## What It Costs
 
-It's a subscription, so I keep the cost very low. The prices on the site today:
+It's a subscription, so I keep the cost very low:
 
-- **To set it up: £58.31**, paid once.
-- **Each month: £18.87**, hosting included.
+- **Set-up: £0**, there's no set-up fee.
+- **Each month: under £10**, hosting included.
 
 And the price is negotiable, based on your circumstances. Just talk to me!
 
-Bug fixes are free as part of your subscription, the first 2 hours of changes to your photos and wording are free, your domain stays yours, and there's no minimum term. If you feel I'm not adding value, you can cancel any time and I'll take that hit.
+Bug fixes are free as part of your subscription, small changes to your photos and wording are unlimited and free (any big changes will be chargeable), your domain stays yours, and there's no minimum term. If you feel I'm not adding value, you can cancel any time and I'll take that hit.
 
 ## A Launch Offer for Friends and Family
 
 If you're a friend or family, or a friend of a friend, I'm doing a launch offer for the next 3 months (until 18 March 2027):
 
 - **Design and build: £0**
-- **Set-up: £0** (usually £58.31, so 100% off)
 - **First month: free**
 - **After that: from £5.78 to £18.87 a month**, depending on how complex your website is.
 
