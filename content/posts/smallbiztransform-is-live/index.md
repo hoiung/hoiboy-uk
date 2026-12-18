@@ -58,7 +58,7 @@ Already have a website and want it modernised? Email it over. I'll build you a b
 
 It's a subscription, so I keep the cost very low:
 
-- **Set-up: £0**, there's no set-up fee.
+- **Design, build and set-up: £0**
 - **Each month: under £10**, hosting included.
 
 And the price is negotiable, based on your circumstances. Just talk to me!
@@ -69,7 +69,7 @@ Bug fixes are free as part of your subscription, small changes to your photos an
 
 If you're a friend or family, or a friend of a friend, I'm doing a launch offer:
 
-- **Design and build: £0**
+- **Design, build and set-up: £0**
 - **Each month: 50% off** the normal monthly price, for as long as you stay.
 
 Just mention it when you get in touch.
