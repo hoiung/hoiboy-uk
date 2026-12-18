@@ -134,6 +134,10 @@ exclude = [
   # in-browser (200) 2026-07-18. added: 2026-07-18; expires: 2027-01-12 (90 days)
   # 2026-10-14: 200 from a local IP, but 403 to lychee from a GitHub runner, re-tested from a GitHub runner 2026-10-14 (draft PR #64, closed unmerged). Renewed.
   "^https?://([a-z0-9-]+\\.)?substack\\.com(/.*)?$",
+  # ico.org.uk returns 403 Forbidden to lychee from a GitHub runner (anti-bot), same class as the links above;
+  # 200 from a local IP 2026-12-18. Linked from content/legal/privacy/ (the complaint route). added: 2026-12-18;
+  # expires: 2027-03-18 (90 days)
+  "^https?://(www\\.)?ico\\.org\\.uk(/.*)?$",
   # Academic publishers and Medium return 403 Forbidden to lychee's user-agent
   # (anti-bot), same class as linkedin/substack above. These are the three
   # citations surfaced when docs/research stopped being excluded from the link
