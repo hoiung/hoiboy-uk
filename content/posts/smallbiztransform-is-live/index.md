@@ -61,6 +61,8 @@ It's a subscription, so I keep the cost very low:
 - **Design, build and set-up: £0**
 - **Each month: under £10**, hosting included.
 
+It helps small business owners spread the cost over time, rather than being hit by a large upfront cost.
+
 And the price is negotiable, based on your circumstances. Just talk to me!
 
 Bug fixes are free as part of your subscription, small changes to your photos and wording are unlimited and free (any big changes will be chargeable), your domain stays yours, and there's no minimum term. If you feel I'm not adding value, you can cancel any time and I'll take that hit.
