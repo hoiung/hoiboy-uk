@@ -16,9 +16,17 @@ It's my new business, and it does one simple thing: it gets small businesses a w
 
 And here's the deal for a simple website. I build it first. You only pay if you like it.
 
+## Making Digital Transformation Affordable for Small Businesses
+
+Small businesses actually get the least support from governments, grants and investment. Most of the time, the money comes from our own pockets, at our own risk.
+
+I know this because I've tried to apply for grants and loans for many years as an entrepreneur. There isn't much out there, and even when something is available, we don't always check their boxes.
+
+So my mission is simple: help small businesses succeed and survive, by making going digital affordable and accessible.
+
 ## Why Small Businesses Get Left Behind
 
-I've worked in tech for over 20 years, and I have seen and experienced the struggle small businesses have with going digital. It mostly comes down to cost.
+I've worked in tech for over 20 years, and I have seen and experienced the struggle small businesses have with going digital. It mostly comes down to cost and time (knowledge and skills). You can't afford to hire an expert, and you don't have the time to acquire the skill and knowledge to make something decent.
 
 If you're a plumber, an electrician, a hairdresser, a tutor or a massage therapist, you're busy doing what you're good at. A big upfront bill for a website is hard to justify. A freelancer in the UK can charge £1,500 to £3,000 for a five-page website, and an agency £3,000 to £5,000 (those prices were checked on 31 October 2026, and the comparison is on the [SmallBizTransform home page](https://smallbiztransform.com/), so you can see for yourself).
 
@@ -26,11 +34,11 @@ There are sites like Wix and Squarespace, which are subscription based, but they
 
 And a one-off website can leave you on your own when it breaks or goes down... then what?
 
-That doesn't mean you should be left behind, because that hurts your business's success and survival. So my mission is simple: help small businesses succeed and survive, by making going digital affordable.
+That doesn't mean you should be left behind, because that hurts your business's success and survival chance.
 
 ## 4 Months Building an AI Web Builder
 
-So I built my own way of doing it. I've spent 4 months of hard work building a specialised AI web builder, and it's constantly fine-tuned.
+So I built my own way of making it affordable. I've spent 4 months of hard work building a specialised AI web builder, and it's constantly fine-tuned.
 
 It lets me build efficiently, so the cost to build is lower, and I pass that saving on to you!
 
