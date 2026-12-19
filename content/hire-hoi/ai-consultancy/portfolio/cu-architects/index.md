@@ -40,7 +40,7 @@ Here is the thing: the site is clean, simple, and it works. That is the point. T
 
 Her site is live at [cuarchitects.co.uk](https://cuarchitects.co.uk). For the first time since she started the practice in 2013, the work has a proper home online, built the way it should be and easy to keep current.
 
-The site carries a reciprocal backlink to HOIBOY AI LTD, already live, so the link benefit flows both ways.
+The site's footer credits SmallBizTransform, our website and automation service, with a link back.
 
 <!-- iamhoiend -->
 
