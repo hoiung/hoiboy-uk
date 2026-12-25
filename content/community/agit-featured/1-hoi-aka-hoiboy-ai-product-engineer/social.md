@@ -54,7 +54,7 @@ https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-engineer/
 Hashtag core set:
 
 ```text
-#AsiansInTech #GingersInTech #AGIT #DataCentre #Automation
+#AsiansInTech #GingersInTech #AGIT
 ```
 
 ### Video
@@ -74,26 +74,31 @@ I started out a bottled-up introvert. I'm more of an open book now.
 with no block of its own takes another's: Threads takes X's, TikTok and YouTube take Instagram's
 without its line about the comment, Hoi's own LinkedIn and Facebook take the two groups'.
 
+The Facebook Page, Instagram and Bluesky posts live since 29 July 2026 carry the earlier words (the work
+story); they stay as they are.
+
 ### Facebook Page
 
 **Image:** `share-card.png` (1200x630 landscape).
 
-Post (summary, 1007 chars):
+Post (summary, 652 chars):
 
 ```text
 Meet Hoi!
 
 First feature on Asians & Gingers in Tech, so I went first.
 
-Eight years at Canonical, the company behind Ubuntu. My title said Data Centre Engineer the whole time, but the role outgrew the title almost straight away: infrastructure architect, procurement lead, project manager and data centre manager, running the sites largely on my own for years. I designed and rolled out Canonical's cloud data centres across London, Boston and Taipei.
+I grew up in Birmingham, in mixed-culture schools, and my best mate growing up was a ginger. I started tinkering with tech when I was 7, and it never left me.
 
-One year we had a two week sprint in Malta and the entire equipment shipment got sent to the US by mistake, then ended up in Kabul. We only found out on the setup weekend, two days before 500+ engineers started landing. Armed with two credit cards, me and Gareth bootstrapped the whole setup by hand out of a hotel room.
+For a long time growing up I had no real idea who I was. It was only when I got older that I really came to embrace my own East/South-East Asian culture.
 
-Nobody threw a party for any of it. The work just spoke for itself, even when the title didn't. That is usually how it goes for the quiet ones.
+I started out a bottled-up introvert, but I outgrew it. I'm more of an open book now.
 
 See comment for full story.
 
-#AsiansInTech #GingersInTech #AGIT #DataCentre #Automation
+Your work is worth more than your comfort with self-promotion. Come say hello, and we'll do the shouting for you.
+
+#AsiansInTech #GingersInTech #AGIT
 ```
 
 First comment:
@@ -106,22 +111,24 @@ Source: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-en
 
 **Image:** `hero.jpg` (1080x1350 portrait).
 
-Caption (summary, 1007 chars):
+Caption (summary, 652 chars):
 
 ```text
 Meet Hoi!
 
 First feature on Asians & Gingers in Tech, so I went first.
 
-Eight years at Canonical, the company behind Ubuntu. My title said Data Centre Engineer the whole time, but the role outgrew the title almost straight away: infrastructure architect, procurement lead, project manager and data centre manager, running the sites largely on my own for years. I designed and rolled out Canonical's cloud data centres across London, Boston and Taipei.
+I grew up in Birmingham, in mixed-culture schools, and my best mate growing up was a ginger. I started tinkering with tech when I was 7, and it never left me.
 
-One year we had a two week sprint in Malta and the entire equipment shipment got sent to the US by mistake, then ended up in Kabul. We only found out on the setup weekend, two days before 500+ engineers started landing. Armed with two credit cards, me and Gareth bootstrapped the whole setup by hand out of a hotel room.
+For a long time growing up I had no real idea who I was. It was only when I got older that I really came to embrace my own East/South-East Asian culture.
 
-Nobody threw a party for any of it. The work just spoke for itself, even when the title didn't. That is usually how it goes for the quiet ones.
+I started out a bottled-up introvert, but I outgrew it. I'm more of an open book now.
 
 See comment for full story.
 
-#AsiansInTech #GingersInTech #AGIT #DataCentre #Automation
+Your work is worth more than your comfort with self-promotion. Come say hello, and we'll do the shouting for you.
+
+#AsiansInTech #GingersInTech #AGIT
 ```
 
 First comment:
@@ -136,12 +143,12 @@ Source: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-en
 
 The super short summary, inside Bluesky's 300-character cap.
 
-Post (super short, 254 chars):
+Post (super short, 274 chars):
 
 ```text
 Meet Hoi!
 
-First feature on Asians & Gingers in Tech, so I went first. 8 years quietly building Canonical's cloud data centres, and a Malta sprint where our kit ended up in Kabul. See comment for full story. #AsiansInTech #GingersInTech #AGIT #DataCentre
+First feature on Asians & Gingers in Tech, so I went first. My best mate growing up was a ginger, and I started tinkering with tech when I was 7. A bottled-up introvert who's more of an open book now. See comment for full story. #AsiansInTech #GingersInTech #AGIT
 ```
 
 First comment:
@@ -154,12 +161,12 @@ Source: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-en
 
 The video. The super short summary: 280 characters including the hashtags.
 
-Post (super short, 254 chars):
+Post (super short, 274 chars):
 
 ```text
 Meet Hoi!
 
-First feature on Asians & Gingers in Tech, so I went first. 8 years quietly building Canonical's cloud data centres, and a Malta sprint where our kit ended up in Kabul. See comment for full story. #AsiansInTech #GingersInTech #AGIT #DataCentre
+First feature on Asians & Gingers in Tech, so I went first. My best mate growing up was a ginger, and I started tinkering with tech when I was 7. A bottled-up introvert who's more of an open book now. See comment for full story. #AsiansInTech #GingersInTech #AGIT
 ```
 
 First comment:
@@ -173,22 +180,24 @@ Source: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-en
 The video. The summary, as a Note and never an issue of the newsletter, with the Source inline.
 Substack publishes no Note character limit, so the length gate does not apply.
 
-Post (summary, 1071 chars):
+Post (summary, 716 chars):
 
 ```text
 Meet Hoi!
 
 First feature on Asians & Gingers in Tech, so I went first.
 
-Eight years at Canonical, the company behind Ubuntu. My title said Data Centre Engineer the whole time, but the role outgrew the title almost straight away: infrastructure architect, procurement lead, project manager and data centre manager, running the sites largely on my own for years. I designed and rolled out Canonical's cloud data centres across London, Boston and Taipei.
+I grew up in Birmingham, in mixed-culture schools, and my best mate growing up was a ginger. I started tinkering with tech when I was 7, and it never left me.
 
-One year we had a two week sprint in Malta and the entire equipment shipment got sent to the US by mistake, then ended up in Kabul. We only found out on the setup weekend, two days before 500+ engineers started landing. Armed with two credit cards, me and Gareth bootstrapped the whole setup by hand out of a hotel room.
+For a long time growing up I had no real idea who I was. It was only when I got older that I really came to embrace my own East/South-East Asian culture.
 
-Nobody threw a party for any of it. The work just spoke for itself, even when the title didn't. That is usually how it goes for the quiet ones.
+I started out a bottled-up introvert, but I outgrew it. I'm more of an open book now.
 
 Full story: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-engineer/
 
-#AsiansInTech #GingersInTech #AGIT #DataCentre #Automation
+Your work is worth more than your comfort with self-promotion. Come say hello, and we'll do the shouting for you.
+
+#AsiansInTech #GingersInTech #AGIT
 ```
 
 ## By hand
@@ -201,22 +210,24 @@ No posting API and no phone flow. Meetup is not a feature channel: it is the eve
 
 The summary, inside LinkedIn's 3000-character cap, with the Source inline.
 
-Post (summary, 1071 chars):
+Post (summary, 716 chars):
 
 ```text
 Meet Hoi!
 
 First feature on Asians & Gingers in Tech, so I went first.
 
-Eight years at Canonical, the company behind Ubuntu. My title said Data Centre Engineer the whole time, but the role outgrew the title almost straight away: infrastructure architect, procurement lead, project manager and data centre manager, running the sites largely on my own for years. I designed and rolled out Canonical's cloud data centres across London, Boston and Taipei.
+I grew up in Birmingham, in mixed-culture schools, and my best mate growing up was a ginger. I started tinkering with tech when I was 7, and it never left me.
 
-One year we had a two week sprint in Malta and the entire equipment shipment got sent to the US by mistake, then ended up in Kabul. We only found out on the setup weekend, two days before 500+ engineers started landing. Armed with two credit cards, me and Gareth bootstrapped the whole setup by hand out of a hotel room.
+For a long time growing up I had no real idea who I was. It was only when I got older that I really came to embrace my own East/South-East Asian culture.
 
-Nobody threw a party for any of it. The work just spoke for itself, even when the title didn't. That is usually how it goes for the quiet ones.
+I started out a bottled-up introvert, but I outgrew it. I'm more of an open book now.
 
 Full story: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-engineer/
 
-#AsiansInTech #GingersInTech #AGIT #DataCentre #Automation
+Your work is worth more than your comfort with self-promotion. Come say hello, and we'll do the shouting for you.
+
+#AsiansInTech #GingersInTech #AGIT
 ```
 
 ### Facebook Group
@@ -225,21 +236,23 @@ Full story: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-produc
 
 The summary, inside Facebook's 63206-character cap, with the Source inline.
 
-Post (summary, 1071 chars):
+Post (summary, 716 chars):
 
 ```text
 Meet Hoi!
 
 First feature on Asians & Gingers in Tech, so I went first.
 
-Eight years at Canonical, the company behind Ubuntu. My title said Data Centre Engineer the whole time, but the role outgrew the title almost straight away: infrastructure architect, procurement lead, project manager and data centre manager, running the sites largely on my own for years. I designed and rolled out Canonical's cloud data centres across London, Boston and Taipei.
+I grew up in Birmingham, in mixed-culture schools, and my best mate growing up was a ginger. I started tinkering with tech when I was 7, and it never left me.
 
-One year we had a two week sprint in Malta and the entire equipment shipment got sent to the US by mistake, then ended up in Kabul. We only found out on the setup weekend, two days before 500+ engineers started landing. Armed with two credit cards, me and Gareth bootstrapped the whole setup by hand out of a hotel room.
+For a long time growing up I had no real idea who I was. It was only when I got older that I really came to embrace my own East/South-East Asian culture.
 
-Nobody threw a party for any of it. The work just spoke for itself, even when the title didn't. That is usually how it goes for the quiet ones.
+I started out a bottled-up introvert, but I outgrew it. I'm more of an open book now.
 
 Full story: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-engineer/
 
-#AsiansInTech #GingersInTech #AGIT #DataCentre #Automation
+Your work is worth more than your comfort with self-promotion. Come say hello, and we'll do the shouting for you.
+
+#AsiansInTech #GingersInTech #AGIT
 ```
 <!-- iamhoiend -->
