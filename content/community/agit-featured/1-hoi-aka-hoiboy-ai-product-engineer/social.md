@@ -62,6 +62,17 @@ Hashtag core set:
 #AsiansInTech #GingersInTech #AGIT #DataCentre #Automation
 ```
 
+### Video
+
+`video-9x16.mp4`, made by `agit-ops/scripts/agit_feature_video.py` from the photo and these three
+lines (the member's own words, cut from the page) and kept in the feature's Drive folder.
+
+```text
+My title said Data Centre Engineer. The role outgrew the title almost straight away.
+One year, the entire equipment shipment somehow ended up in Kabul, Afghanistan.
+Do the work, then let someone you trust point at it. That's what this group is for.
+```
+
 ## Automated (Postiz)
 
 Facebook Page, Instagram and Bluesky are fanned out by the Postiz deployment in the

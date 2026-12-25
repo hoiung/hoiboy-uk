@@ -64,6 +64,17 @@ Hashtag core set:
 #AsiansInTech #GingersInTech #AGIT #FunctionalProgramming #Compilers
 ```
 
+### Video
+
+`video-9x16.mp4`, made by `agit-ops/scripts/agit_feature_video.py` from the photo and these three
+lines (the member's own words, cut from the page) and kept in the feature's Drive folder.
+
+```text
+I build programming languages, just because I cannot leave certain problems alone.
+My current one is called Prism. It tracks what a function does, not what it claims to do.
+I have learned to spot a plot hole and a leaky abstraction with the same instinct.
+```
+
 ## Automated (Postiz)
 
 Facebook Page, Instagram and Bluesky are fanned out by the Postiz deployment in the
