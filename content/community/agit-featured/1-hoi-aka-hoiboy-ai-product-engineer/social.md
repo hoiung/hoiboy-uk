@@ -2,9 +2,8 @@
 <!-- iamhoi -->
 # Social posts - Hoi aka Hoiboy
 
-Paste-ready social copy for this feature, one labelled block per channel. This file
-does not publish (it is a Hugo bundle resource, not a page); it is the cheat-sheet
-for posting.
+Paste-ready social copy for AGIT feature #1, one labelled block per channel. This file does not
+publish (it is a Hugo bundle resource, not a page): `agit-ops/scripts/agit_social_post.py` reads it.
 
 Post native. Social platforms downrank posts with a link in the body, and for the
 community, shares matter more than clicks to hoiboy.uk (that traffic comes on its
@@ -19,36 +18,32 @@ and a channel's own character cap decides which one it takes:
 | **summary** | Facebook Page, Instagram, LinkedIn Group, Facebook Group, Substack | 63206 / 2200 / 3000 |
 | **super short summary** | Bluesky, X | 300 / 280 |
 
-A cap is a CEILING for one bucket, never a TARGET for all of them. One string sized
-to Bluesky pasted everywhere throws away ~1950 characters of an Instagram caption:
-that reads as consistency but is the smallest-common-denominator failure. Each copy
-fence below is labelled with its type and its exact length, and
-`agit_social_post.py` refuses to post on any mismatch.
+A cap is a CEILING for one bucket, never a TARGET for all of them. Each copy fence
+below is labelled with its type and its exact length, and `agit_social_post.py`
+refuses to post on any mismatch.
 
-**The first comment is not optional.** The copy ends "See comment for full story.", which
-is a promise only the Source comment keeps. On the three automated channels Postiz posts
-it for you: it goes out on the same call as the post, as the child of it. On the MANUAL
-channels below, post the copy first, then immediately post the Source line yourself.
+**The first comment is not optional.** The copy ends "See comment for full story.",
+which is a promise only the Source comment keeps. It goes out with the post on the
+Facebook Page, Instagram, Bluesky, X and Threads. The two groups and Substack carry
+the link in the post instead.
 
-Every string below sits in a fenced block, so the markdownlint pre-commit hook cannot
-reword post copy. All copy is derived from the approved wording of the feature page
-and adds no claim that is not already on it.
+Every string below sits in a fenced block, so the markdownlint pre-commit hook
+cannot reword post copy. All copy is derived from the approved wording of the
+feature page and adds no claim that is not already on it.
 
-## Images: which file goes on which channel
+## Pictures and video: which file goes where
 
-Both images sit in this folder beside this file. They are different shapes on purpose
-(see the design spec in `agit-featured/SKILL.md`), so they are not interchangeable:
+The two pictures sit in this folder beside this file. They are different shapes on
+purpose (see the design spec in `agit-featured/SKILL.md`), so they are not
+interchangeable. The video is in the feature's Drive folder.
 
-| File | Size | Shape | Use it on |
-|---|---|---|---|
-| `share-card.png` | 1200x630 | landscape | Facebook Page, Bluesky, X, LinkedIn Group, Facebook Group, Substack |
-| `hero.jpg` | 1080x1350 | portrait | Instagram ONLY |
+| File | Size | Use it on |
+|---|---|---|
+| `share-card.png` | 1200x630, landscape | Facebook Page, Bluesky, LinkedIn Group, Facebook Group |
+| `hero.jpg` | 1080x1350, portrait | Instagram ONLY (it rejects a post with no picture) |
+| `video-9x16.mp4` | 1080x1920, portrait | TikTok, YouTube, X, Threads, Substack, Hoi's own Facebook and LinkedIn |
 
-**Every post gets an image.** A feed post with no image gets a fraction of the reach, and
-the landscape card is what the link-preview slot expects. Instagram is the only channel
-that takes the portrait crop, and the only one that will REJECT a text-only post outright.
-
-The raw submission photo is never used anywhere. These two files are generated artwork.
+The raw submission photo is never used anywhere. These files are generated artwork.
 
 Feature link (the Source, used in the first comment on every post):
 
@@ -65,18 +60,19 @@ Hashtag core set:
 ### Video
 
 `video-9x16.mp4`, made by `agit-ops/scripts/agit_feature_video.py` from the photo and these three
-lines (the member's own words, cut from the page) and kept in the feature's Drive folder.
+lines (the member's own words, cut from the page).
 
 ```text
-My title said Data Centre Engineer. The role outgrew the title almost straight away.
-One year, the entire equipment shipment somehow ended up in Kabul, Afghanistan.
-Do the work, then let someone you trust point at it. That's what this group is for.
+I grew up in Birmingham, and my best mate growing up was a ginger.
+I started tinkering with tech when I was 7, and it never left me.
+I started out a bottled-up introvert. I'm more of an open book now.
 ```
 
-## Automated (Postiz)
+## Queued to every place at once
 
-Facebook Page, Instagram and Bluesky are fanned out by the Postiz deployment in the
-agit-social repo. That repo's deploy/CHANNELS.md is the canonical channel split.
+`agit_social_post.py` queues these to every place in `agit-ops/social/social-harness.toml`. An app
+with no block of its own takes another's: Threads takes X's, TikTok and YouTube take Instagram's
+without its line about the comment, Hoi's own LinkedIn and Facebook take the two groups'.
 
 ### Facebook Page
 
@@ -108,8 +104,7 @@ Source: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-en
 
 ### Instagram
 
-**Image:** `hero.jpg` (1080x1350 portrait). REQUIRED. Instagram rejects a text-only post.
-It is the only channel taking the portrait crop; the landscape card is wrong here.
+**Image:** `hero.jpg` (1080x1350 portrait).
 
 Caption (summary, 1007 chars):
 
@@ -155,17 +150,9 @@ First comment:
 Source: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-engineer/
 ```
 
-## MANUAL (operator posts these by hand)
-
-X and TikTok are deferred to manual by operator decision 2026-07-24. Facebook Group,
-LinkedIn Group and Substack have no posting API at all. Nothing here automates any of
-them. Meetup is not a feature channel: it is the events surface.
-
 ### X
 
-**Image:** `share-card.png` (1200x630 landscape).
-
-MANUAL. The super short summary: 280 characters including the hashtags.
+The video. The super short summary: 280 characters including the hashtags.
 
 Post (super short, 254 chars):
 
@@ -181,19 +168,38 @@ First comment:
 Source: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-engineer/
 ```
 
-### TikTok
+### Substack
 
-MANUAL. Video-first, so this feature runs only if a clip exists. There is no
-still-image path worth using here, and public posting would need the Content-Posting
-audit anyway.
+The video. The summary, as a Note and never an issue of the newsletter, with the Source inline.
+Substack publishes no Note character limit, so the length gate does not apply.
+
+Post (summary, 1071 chars):
+
+```text
+Meet Hoi!
+
+First feature on Asians & Gingers in Tech, so I went first.
+
+Eight years at Canonical, the company behind Ubuntu. My title said Data Centre Engineer the whole time, but the role outgrew the title almost straight away: infrastructure architect, procurement lead, project manager and data centre manager, running the sites largely on my own for years. I designed and rolled out Canonical's cloud data centres across London, Boston and Taipei.
+
+One year we had a two week sprint in Malta and the entire equipment shipment got sent to the US by mistake, then ended up in Kabul. We only found out on the setup weekend, two days before 500+ engineers started landing. Armed with two credit cards, me and Gareth bootstrapped the whole setup by hand out of a hotel room.
+
+Nobody threw a party for any of it. The work just spoke for itself, even when the title didn't. That is usually how it goes for the quiet ones.
+
+Full story: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-engineer/
+
+#AsiansInTech #GingersInTech #AGIT #DataCentre #Automation
+```
+
+## By hand
+
+No posting API and no phone flow. Meetup is not a feature channel: it is the events surface.
 
 ### LinkedIn Group
 
 **Image:** `share-card.png` (1200x630 landscape).
 
-MANUAL. The summary, inside LinkedIn's 3000-character cap. Groups have no API, and
-there is no AGIT Page. Group posts do not get the same first-comment treatment, so
-the Source goes inline instead:
+The summary, inside LinkedIn's 3000-character cap, with the Source inline.
 
 Post (summary, 1071 chars):
 
@@ -217,35 +223,7 @@ Full story: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-produc
 
 **Image:** `share-card.png` (1200x630 landscape).
 
-MANUAL. The summary, well inside Facebook's 63206-character cap. No posting API, and
-distinct from the automated Facebook Page. Groups get no first comment, so the Source
-goes inline:
-
-Post (summary, 1071 chars):
-
-```text
-Meet Hoi!
-
-First feature on Asians & Gingers in Tech, so I went first.
-
-Eight years at Canonical, the company behind Ubuntu. My title said Data Centre Engineer the whole time, but the role outgrew the title almost straight away: infrastructure architect, procurement lead, project manager and data centre manager, running the sites largely on my own for years. I designed and rolled out Canonical's cloud data centres across London, Boston and Taipei.
-
-One year we had a two week sprint in Malta and the entire equipment shipment got sent to the US by mistake, then ended up in Kabul. We only found out on the setup weekend, two days before 500+ engineers started landing. Armed with two credit cards, me and Gareth bootstrapped the whole setup by hand out of a hotel room.
-
-Nobody threw a party for any of it. The work just spoke for itself, even when the title didn't. That is usually how it goes for the quiet ones.
-
-Full story: https://hoiboy.uk/community/agit-featured/1-hoi-aka-hoiboy-ai-product-engineer/
-
-#AsiansInTech #GingersInTech #AGIT #DataCentre #Automation
-```
-
-### Substack
-
-**Image:** `share-card.png` (1200x630 landscape).
-
-MANUAL. The summary. No posting API, and Substack publishes no Note character limit,
-so the length gate does not apply. Runs as a Note rather than an issue of the
-newsletter, with the Source inline:
+The summary, inside Facebook's 63206-character cap, with the Source inline.
 
 Post (summary, 1071 chars):
 
