@@ -61,7 +61,7 @@ BASEOF_MARKER = "<footer"
 # (the prefix covers both), and counting them separately is what made this comment
 # disagree with the docstring above and with the tuples below (#56 Stage 5).
 #   /legal/*   operator instruction
-#   /private/* the per-path CSP at static/_headers:10 is narrower than the root
+#   /private/* the per-path CSP in static/_headers is narrower than the root
 #              policy and would break the Turnstile widget, so the form is removed
 #              rather than worked around
 #   404        a form posting from a URL that does not exist

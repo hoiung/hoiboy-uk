@@ -17,6 +17,7 @@ Validates:
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -116,3 +117,31 @@ def test_meet_recorder_js_referenced_exactly_once(frontmatter_and_body):
         f"that puts its content hash in the URL, so the browser keeps serving "
         f"whatever it cached under that unchanging address."
     )
+
+
+def test_the_test_recording_can_be_played_back():
+    """The page's own policy (media-src blob:) is the only one in force.
+
+    Cloudflare applies static/_headers in file order and JOINS a header two rules
+    set, so the page's policy counts only if its block stands after /* and takes
+    the root policy off before setting its own.
+    """
+    root = PAGE.parents[4]
+    sys.path.insert(0, str(root / "scripts"))
+    from check_social_cards import parse_header_blocks
+
+    headers = root / "static" / "_headers"
+    glob = "/private/tools/meet-recorder/*"
+    blocks = parse_header_blocks(headers)
+    globs = [g for g, _ in blocks]
+    assert globs.count(glob) == 1
+    assert globs.index("/*") < globs.index(glob), "a detach above /* does nothing"
+    policy = dict(blocks)[glob]["content-security-policy"]
+    media = re.search(r"media-src([^;]*)", policy)
+    assert media and "blob:" in media.group(1).split()
+    block = headers.read_text(encoding="utf-8").split(glob + "\n", 1)[1].split("\n/", 1)[0]
+    assert re.search(r"^\s+! Content-Security-Policy\s*$", block, re.MULTILINE)
+
+    script = (root / "static" / "js" / "meet-recorder.js").read_text(encoding="utf-8")
+    play = script.split("await audio.play()", 1)[1][:200]
+    assert "failLoud(`Step 6 playback failed" in play, "a refused playback must be shown"

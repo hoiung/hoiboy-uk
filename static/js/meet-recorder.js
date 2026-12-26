@@ -540,11 +540,12 @@
           const blobUrl = URL.createObjectURL(new Blob(chunks, { type: 'audio/webm' }));
           const audio = new Audio(blobUrl);
           try {
-            await audio.play().catch(() => { /* user-gesture failure tolerated */ });
+            await audio.play();
+          } catch (err) {
+            failLoud(`Step 6 playback failed: ${err && err.message ? err.message : err}`);
           } finally {
             URL.revokeObjectURL(blobUrl);
           }
-          window.dispatchEvent(new Event('meet-recorder:step6-playback-ok'));
           // Tickbox stays disabled; user clicks "Playback OK" to enable.
         };
         rec.start();

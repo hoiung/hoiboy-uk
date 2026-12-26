@@ -1,13 +1,8 @@
 # Whole /private/ section: noindex (covers the section index + any future tool
-# page). The meet-recorder block below adds its page-specific headers on top.
+# page). The meet-recorder block at the end of this file adds its page-specific
+# headers on top.
 /private/*
   X-Robots-Tag: noindex, nofollow
-
-/private/tools/meet-recorder/*
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-store
-  Permissions-Policy: microphone=(self), camera=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'
 
 # Thanks page (issue #43): thin confirmation page, keep it out of the index.
 /community/asians-gingers-in-tech/thanks/*
@@ -76,9 +71,10 @@
 # exception rather than the rule.
 #
 # Cloudflare Pages JOINS same-name headers across path rules rather than replacing
-# them, so a per-path CSP block cannot ADD a source the root policy lacks: the two
-# policies are sent as two CSP headers and the browser enforces their intersection,
-# dropping the wider source. The root policy therefore carries
+# them, so a per-path CSP block cannot ADD a source the root policy lacks
+# unless it takes the root policy off first (the meet-recorder block below does): the
+# two policies are sent as two CSP headers and the browser enforces their
+# intersection, dropping the wider source. The root policy therefore carries
 # challenges.cloudflare.com.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
@@ -94,3 +90,14 @@
 # same name, so this rule is insurance, not the mechanism.
 /hire-hoi/ict-consultancy/Jolyn-Hoi_CRE+ICT_brochure_v1.0.pdf
   Content-Disposition: inline; filename="Jolyn-Hoi_CRE+ICT_brochure_v1.0.pdf"
+
+# The recorder (operator-only). Rules apply in file order, so this block stands
+# AFTER /*: "! Content-Security-Policy" takes the root policy off, then the page
+# sets its own. With both in force the browser refused blob: media, and the
+# 30-second test recording could not be played back.
+/private/tools/meet-recorder/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  Permissions-Policy: microphone=(self), camera=()
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'
