@@ -1,3 +1,4 @@
+<!-- iamhoi-exempt -->
 # Social posts - Stephen the Real Diehl
 
 Paste-ready social copy for AGIT feature #2, one labelled block per channel. This file does not
