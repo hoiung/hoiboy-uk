@@ -7,50 +7,59 @@
      the iamhoi markers never reach an inbox. Brevo fills the confirm link at
      send time; it must appear exactly once.
 
-     Layout and inline styles follow layouts/_partials/newsletter/email.html
-     (tables, fixed 600px column, literal hex, every domain mention an explicit
-     anchor so Gmail does not auto-link it). Copy: Stage-3-approved C4.
--->
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#fafafa" style="background-color:#fafafa;margin:0;padding:0;width:100%;">
+     Layout and inline styles: AGIT's email look (agit-ops#7), the same as the
+     member emails drawn by agit-ops scripts/agit_email_look.py; change a colour,
+     a size or a space in both together. Tables, a 600px column, literal hex,
+     every domain mention an explicit anchor so Gmail does not auto-link it.
+     Copy: Stage-3-approved C4; the headline: agit-ops#7.
+ -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<style>
+h1,h2,.foot p{text-wrap:balance}
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important}
+@media (min-width:600px){.ground{padding:48px 24px 56px!important}.letter{padding:48px!important}.headline{font-size:34px!important;line-height:42px!important}}
+</style>
+</head>
+<body style="margin:0;padding:0;background-color:#f9ebdf;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f9ebdf" style="background-color:#f9ebdf;background-image:linear-gradient(#b5dae7,#f9ebdf);">
   <tr>
-    <td align="center" style="padding:24px 12px;">
+    <td class="ground" align="center" style="padding:32px 8px 40px;">
 
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center" style="max-width:600px;width:100%;background-color:#ffffff;border:1px solid #e0e0e0;">
+      <a href="https://hoiboy.uk/community/asians-gingers-in-tech/"><img src="https://hoiboy.uk/img/agit-email-logo.png" width="112" height="112" alt="Asians &amp; Gingers in Tech" style="display:block;border:0;font-size:16px;color:#0c1c2d;"></a>
 
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center" bgcolor="#ffffff" style="width:100%;max-width:600px;margin-top:28px;background-color:#ffffff;border-radius:16px;table-layout:fixed;">
         <tr>
-          <td style="padding:24px 28px 8px 28px;border-top:3px solid #c0533a;">
-            <a href="https://hoiboy.uk/" style="font-family:'Source Serif 4',Palatino,'Palatino Linotype','Book Antiqua',Charter,'Bitstream Charter','Iowan Old Style','Sitka Text','Noto Serif',Georgia,Cambria,'Times New Roman',Times,serif;font-size:20px;font-weight:700;color:#c0533a;text-decoration:none;">hoiboy.uk</a>
+          <td class="letter" style="padding:32px 28px 36px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:26px;color:#1a1a1a;text-align:left;overflow-wrap:break-word;">
+            <!-- iamhoi -->
+            <h1 class="headline" style="margin:0px 0 0;font-weight:800;font-size:28px;line-height:34px;color:#0c1c2d;">Confirm your email</h1>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0 0;"><tr><td width="48" height="4" bgcolor="#da611c" style="background-color:#da611c;font-size:0;line-height:4px;">&nbsp;</td></tr></table>
+            <p style="margin:24px 0 0;">Hi, thanks for signing up to Asians &amp; Gingers in Tech. Click below to confirm your email is correct, and then we send you the welcome email with your WhatsApp invite.</p>
+            <p style="margin:24px 0 0;">
+              <a href="{{ doubleoptin }}" style="display:inline-block;padding:14px 26px;border-radius:8px;background-color:#0c1c2d;color:#ffffff;font-size:16px;line-height:20px;font-weight:700;text-decoration:none;">Confirm my email</a>
+            </p>
+            <!-- iamhoiend -->
           </td>
         </tr>
+      </table>
 
-        <!-- iamhoi -->
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center" style="width:100%;max-width:600px;">
         <tr>
-          <td style="padding:16px 28px 0 28px;font-family:'Source Serif 4',Palatino,'Palatino Linotype','Book Antiqua',Charter,'Bitstream Charter','Iowan Old Style','Sitka Text','Noto Serif',Georgia,Cambria,'Times New Roman',Times,serif;font-size:16px;line-height:24px;color:#1a1a1a;">
-            Hi, thanks for signing up to Asians &amp; Gingers in Tech. Click below to confirm your email is correct, and then we send you the welcome email with your WhatsApp invite.
+          <td class="foot" align="center" style="padding:36px 20px 0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:22px;color:#4f5b64;">
+            <!-- iamhoi -->
+            <p style="margin:0px 0 0;">If you didn't sign up, ignore this email and you won't be added.</p>
+            <!-- iamhoiend -->
           </td>
         </tr>
-
-        <tr>
-          <td style="padding:24px 28px 4px 28px;">
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td bgcolor="#c0533a" style="background-color:#c0533a;padding:12px 22px;">
-                  <a href="{{ doubleoptin }}" style="font-family:'Source Serif 4',Palatino,'Palatino Linotype','Book Antiqua',Charter,'Bitstream Charter','Iowan Old Style','Sitka Text','Noto Serif',Georgia,Cambria,'Times New Roman',Times,serif;font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;display:inline-block;">Confirm my email</a>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-
-        <tr>
-          <td style="padding:20px 28px 24px 28px;font-family:'Source Serif 4',Palatino,'Palatino Linotype','Book Antiqua',Charter,'Bitstream Charter','Iowan Old Style','Sitka Text','Noto Serif',Georgia,Cambria,'Times New Roman',Times,serif;font-size:13px;line-height:20px;color:#555555;">
-            If you didn't sign up, ignore this email and you won't be added.
-          </td>
-        </tr>
-        <!-- iamhoiend -->
-
       </table>
 
     </td>
   </tr>
 </table>
+</body>
+</html>
