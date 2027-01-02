@@ -18,6 +18,10 @@
        silently stops matching. */ -}}
 {{- if or .Params.noindex (eq .Kind "404") }}
 <meta name="robots" content="noindex, nofollow">
+{{- else }}
+{{- /* Google may show this page's pictures large on its feed and in search
+       results; without the line it shows a thumbnail (hoiung/dotfiles#602). */}}
+<meta name="robots" content="max-image-preview:large">
 {{- end }}
 <meta name="author" content="{{ site.Params.author }}">
 {{- /* No canonical on the 404. Hugo hard-codes that page's output filename as
